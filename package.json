@@ -1,7 +1,7 @@
 {
   "name": "react-a11y-dialog",
   "type": "module",
-  "version": "7.4.1",
+  "version": "7.5.0",
   "description": "A React component wrapper and React hook around a11y-dialog.",
   "homepage": "https://github.com/KittyGiraudel/react-a11y-dialog",
   "license": "MIT",
@@ -21,9 +21,7 @@
       }
     }
   },
-  "files": [
-    "dist/*"
-  ],
+  "files": ["dist/*"],
   "keywords": [
     "modal",
     "dialog",
@@ -44,7 +42,7 @@
     "lint:staged": "biome check --write --unsafe --staged --no-errors-on-unmatched src/**/*.tsx"
   },
   "dependencies": {
-    "a11y-dialog": "^8.0.1"
+    "a11y-dialog": "^8.1.5"
   },
   "devDependencies": {
     "@babel/preset-env": "^7.20.2",
