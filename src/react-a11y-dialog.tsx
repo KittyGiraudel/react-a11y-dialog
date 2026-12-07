@@ -16,6 +16,10 @@ const useIsMounted = () => {
 
 export type ReactA11yDialogProps = {
   /**
+   * Whether to add the `role="document"` attribute to the dialog container.
+   */
+  addRoleDocument?: boolean
+  /**
    * The `role` attribute of the dialog element, either `dialog` (default) or
    * `alertdialog` to make it a modal (preventing closing on click outside of
    * ESC key).
@@ -111,10 +115,10 @@ const useA11yDialogInstance = () => {
   ]
 }
 
-type UseA11yDialogProps = Pick<ReactA11yDialogProps, 'role' | 'id' | 'titleId'>
+type UseA11yDialogProps = Pick<ReactA11yDialogProps, 'addRoleDocument' | 'role' | 'id' | 'titleId'>
 
 export const useA11yDialog = (props: UseA11yDialogProps) => {
-  const { role = 'dialog', id, titleId = `${id}-title` } = props
+  const { addRoleDocument = true, role = 'dialog', id, titleId = `${id}-title` } = props
 
   const [instance, ref] = useA11yDialogInstance()
   const close = React.useCallback(() => instance?.hide(), [instance])
@@ -140,7 +144,7 @@ export const useA11yDialog = (props: UseA11yDialogProps) => {
         'aria-labelledby': titleId,
       },
       overlay: { onClick: isAlertDialog ? undefined : close },
-      dialog: { role: 'document' },
+      dialog: addRoleDocument ? { role: 'document' } : {},
       closeButton: { type: 'button', onClick: close },
       // Using a paragraph with accessibility mapping can be useful to work
       // around SEO concerns of having multiple <h1> per page.
@@ -168,6 +172,7 @@ export const A11yDialog: React.FC<ReactA11yDialogProps> = props => {
     role = 'dialog',
     id,
     titleId = `${id}-title`,
+	addRoleDocument,
     closeButtonLabel = 'Close this dialog window',
     closeButtonContent = '\u00D7',
     closeButtonPosition = 'first',
@@ -179,7 +184,7 @@ export const A11yDialog: React.FC<ReactA11yDialogProps> = props => {
   } = props
 
   const isMounted = useIsMounted()
-  const [instance, attributes] = useA11yDialog({ role, id, titleId })
+  const [instance, attributes] = useA11yDialog({ addRoleDocument, role, id, titleId })
 
   React.useEffect(() => {
     if (instance) dialogRef(instance)
