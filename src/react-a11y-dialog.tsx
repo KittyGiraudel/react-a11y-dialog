@@ -22,6 +22,11 @@ export type ReactA11yDialogProps = {
    */
   role?: 'dialog' | 'alertdialog'
   /**
+   * Whether to add `role="document"` to the inner dialog body. This is a
+   * historical workaround for older screen readers. Defaults to `true`.
+   */
+  withDocumentRole?: boolean
+  /**
    * The HTML `id` attribute of the dialog element, internally used by
    * a11y-dialog to manipulate the dialog.
    */
@@ -111,10 +116,18 @@ const useA11yDialogInstance = () => {
   ]
 }
 
-type UseA11yDialogProps = Pick<ReactA11yDialogProps, 'role' | 'id' | 'titleId'>
+type UseA11yDialogProps = Pick<
+  ReactA11yDialogProps,
+  'withDocumentRole' | 'role' | 'id' | 'titleId'
+>
 
 export const useA11yDialog = (props: UseA11yDialogProps) => {
-  const { role = 'dialog', id, titleId = `${id}-title` } = props
+  const {
+    withDocumentRole = true,
+    role = 'dialog',
+    id,
+    titleId = `${id}-title`,
+  } = props
 
   const [instance, ref] = useA11yDialogInstance()
   const close = React.useCallback(() => instance?.hide(), [instance])
@@ -140,7 +153,7 @@ export const useA11yDialog = (props: UseA11yDialogProps) => {
         'aria-labelledby': titleId,
       },
       overlay: { onClick: isAlertDialog ? undefined : close },
-      dialog: { role: 'document' },
+      dialog: withDocumentRole ? { role: 'document' } : {},
       closeButton: { type: 'button', onClick: close },
       // Using a paragraph with accessibility mapping can be useful to work
       // around SEO concerns of having multiple <h1> per page.
@@ -166,6 +179,7 @@ const getDialogRootNode = (dialogRoot: ReactA11yDialogProps['dialogRoot']) => {
 export const A11yDialog: React.FC<ReactA11yDialogProps> = props => {
   const {
     role = 'dialog',
+    withDocumentRole,
     id,
     titleId = `${id}-title`,
     closeButtonLabel = 'Close this dialog window',
@@ -179,7 +193,12 @@ export const A11yDialog: React.FC<ReactA11yDialogProps> = props => {
   } = props
 
   const isMounted = useIsMounted()
-  const [instance, attributes] = useA11yDialog({ role, id, titleId })
+  const [instance, attributes] = useA11yDialog({
+    withDocumentRole,
+    role,
+    id,
+    titleId,
+  })
 
   React.useEffect(() => {
     if (instance) dialogRef(instance)

@@ -102,6 +102,20 @@ describe('The A11yDialog component', () => {
     expect(dialog).toHaveAttribute('class', 'dialog')
   })
 
+  it('should omit role="document" from the dialog body if instructed so', () => {
+    render(<Test withDocumentRole={false} />)
+
+    expect(
+      screen.queryByRole('document', { hidden: true })
+    ).not.toBeInTheDocument()
+
+    const container = screen.getByRole('dialog', { hidden: true })
+    const dialog = container.querySelector('.dialog')
+
+    expect(dialog).toHaveAttribute('class', 'dialog')
+    expect(dialog).not.toHaveAttribute('role')
+  })
+
   it('should render the title', () => {
     render(<Test />)
 
