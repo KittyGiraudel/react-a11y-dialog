@@ -37,7 +37,7 @@ npm install --save react-a11y-dialog
 | `closeButtonPosition` | `string` | false | first | <details><summary>Expand</summary>Whether to render the close button as first element, last element or not at all. Options are: `first`, `last` and `none`. ⚠️ **Caution!** Setting it to `none` without providing a close button manually will be a critical accessibility issue.</details> |
 | `classNames` | `object` | false | {} | <details><summary>Expand</summary>Object of classes for each HTML element of the dialog element. Keys are: `container`, `overlay`, `dialog`, `title`, `closeButton`. See [a11y-dialog docs](https://a11y-dialog.netlify.app/usage/markup) for reference.</details> |
 | `role` | `string` | false | dialog | <details><summary>Expand</summary>The `role` attribute of the dialog element, either `dialog` (default) or `alertdialog` to make it a modal (preventing closing on click outside of <kbd>ESC</kbd> key).</details> |
-| `addRoleDocument` | `boolean` | false | `true` | <details><summary>Expand</summary>Whether to add `role="document"` to the inner dialog body. This is a historical workaround for older screen readers.</details> |
+| `withDocumentRole` | `boolean` | false | `true` | <details><summary>Expand</summary>Whether to add `role="document"` to the inner dialog body. This is a historical workaround for older screen readers.</details> |
 
 ## Hook
 
@@ -65,7 +65,7 @@ const MyCustomDialog = props => {
     // click outside of ESC key).
     role: 'dialog',
     // Whether to add `role="document"` to the dialog body. Defaults to true.
-    addRoleDocument: true,
+    withDocumentRole: true,
   })
 
   const dialog = ReactDOM.createPortal(

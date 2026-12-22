@@ -103,7 +103,7 @@ describe('The A11yDialog component', () => {
   })
 
   it('should omit role="document" from the dialog body if instructed so', () => {
-    render(<Test addRoleDocument={false} />)
+    render(<Test withDocumentRole={false} />)
 
     expect(
       screen.queryByRole('document', { hidden: true })

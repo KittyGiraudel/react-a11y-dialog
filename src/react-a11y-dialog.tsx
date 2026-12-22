@@ -25,7 +25,7 @@ export type ReactA11yDialogProps = {
    * Whether to add `role="document"` to the inner dialog body. This is a
    * historical workaround for older screen readers. Defaults to `true`.
    */
-  addRoleDocument?: boolean
+  withDocumentRole?: boolean
   /**
    * The HTML `id` attribute of the dialog element, internally used by
    * a11y-dialog to manipulate the dialog.
@@ -118,12 +118,12 @@ const useA11yDialogInstance = () => {
 
 type UseA11yDialogProps = Pick<
   ReactA11yDialogProps,
-  'addRoleDocument' | 'role' | 'id' | 'titleId'
+  'withDocumentRole' | 'role' | 'id' | 'titleId'
 >
 
 export const useA11yDialog = (props: UseA11yDialogProps) => {
   const {
-    addRoleDocument = true,
+    withDocumentRole = true,
     role = 'dialog',
     id,
     titleId = `${id}-title`,
@@ -153,7 +153,7 @@ export const useA11yDialog = (props: UseA11yDialogProps) => {
         'aria-labelledby': titleId,
       },
       overlay: { onClick: isAlertDialog ? undefined : close },
-      dialog: addRoleDocument ? { role: 'document' } : {},
+      dialog: withDocumentRole ? { role: 'document' } : {},
       closeButton: { type: 'button', onClick: close },
       // Using a paragraph with accessibility mapping can be useful to work
       // around SEO concerns of having multiple <h1> per page.
@@ -179,7 +179,7 @@ const getDialogRootNode = (dialogRoot: ReactA11yDialogProps['dialogRoot']) => {
 export const A11yDialog: React.FC<ReactA11yDialogProps> = props => {
   const {
     role = 'dialog',
-    addRoleDocument,
+    withDocumentRole,
     id,
     titleId = `${id}-title`,
     closeButtonLabel = 'Close this dialog window',
@@ -194,7 +194,7 @@ export const A11yDialog: React.FC<ReactA11yDialogProps> = props => {
 
   const isMounted = useIsMounted()
   const [instance, attributes] = useA11yDialog({
-    addRoleDocument,
+    withDocumentRole,
     role,
     id,
     titleId,
