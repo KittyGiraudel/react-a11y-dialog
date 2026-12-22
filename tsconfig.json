@@ -3,7 +3,7 @@
     "esModuleInterop": true,
     "outDir": "dist",
     "declaration": true,
-    "declarationDir": ".",
+    "declarationDir": "dist",
     "target": "esnext",
     "module": "esnext",
     "moduleResolution": "node",
