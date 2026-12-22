@@ -38,7 +38,7 @@ const Test: React.FC<A11yDialogProps> = props => {
           dialog.current = instance
         }}
       />
-      <button type='button' onClick={() => dialog.current?.show()} id='opener'>
+      <button type="button" onClick={() => dialog.current?.show()} id="opener">
         Open dialog
       </button>
     </>
@@ -81,7 +81,7 @@ describe('The A11yDialog component', () => {
   })
 
   it('should make the overlay cosmetic for modals', () => {
-    render(<Test role='alertdialog' />)
+    render(<Test role="alertdialog" />)
 
     const container = screen.getByTestId('test')
     const overlay = container.firstChild
@@ -128,7 +128,7 @@ describe('The A11yDialog component', () => {
   })
 
   it('should render the close button', () => {
-    render(<Test closeButtonContent='×' closeButtonLabel='Close the dialog' />)
+    render(<Test closeButtonContent="×" closeButtonLabel="Close the dialog" />)
 
     const container = screen.getByTestId('test')
     const button = screen.getByText('×')
@@ -145,7 +145,7 @@ describe('The A11yDialog component', () => {
   })
 
   it('should render close button as first element by default', () => {
-    render(<Test closeButtonContent='×' closeButtonLabel='Close the dialog' />)
+    render(<Test closeButtonContent="×" closeButtonLabel="Close the dialog" />)
 
     const dialog = screen.getByRole('document', { hidden: true })
     const button = screen.getByText('×')
@@ -156,9 +156,9 @@ describe('The A11yDialog component', () => {
   it('should render close button as last element if instructed so', () => {
     render(
       <Test
-        closeButtonContent='×'
-        closeButtonLabel='Close the dialog'
-        closeButtonPosition='last'
+        closeButtonContent="×"
+        closeButtonLabel="Close the dialog"
+        closeButtonPosition="last"
       />
     )
 
@@ -171,7 +171,7 @@ describe('The A11yDialog component', () => {
   })
 
   it('should not render close button if instructed so', () => {
-    render(<Test closeButtonPosition='none' />)
+    render(<Test closeButtonPosition="none" />)
 
     const button = screen.queryByText('×')
     expect(button).not.toBeInTheDocument()
