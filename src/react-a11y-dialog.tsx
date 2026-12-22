@@ -16,15 +16,16 @@ const useIsMounted = () => {
 
 export type ReactA11yDialogProps = {
   /**
-   * Whether to add the `role="document"` attribute to the dialog container.
-   */
-  addRoleDocument?: boolean
-  /**
    * The `role` attribute of the dialog element, either `dialog` (default) or
    * `alertdialog` to make it a modal (preventing closing on click outside of
    * ESC key).
    */
   role?: 'dialog' | 'alertdialog'
+  /**
+   * Whether to add `role="document"` to the inner dialog body. This is a
+   * historical workaround for older screen readers. Defaults to `true`.
+   */
+  addRoleDocument?: boolean
   /**
    * The HTML `id` attribute of the dialog element, internally used by
    * a11y-dialog to manipulate the dialog.
@@ -115,10 +116,18 @@ const useA11yDialogInstance = () => {
   ]
 }
 
-type UseA11yDialogProps = Pick<ReactA11yDialogProps, 'addRoleDocument' | 'role' | 'id' | 'titleId'>
+type UseA11yDialogProps = Pick<
+  ReactA11yDialogProps,
+  'addRoleDocument' | 'role' | 'id' | 'titleId'
+>
 
 export const useA11yDialog = (props: UseA11yDialogProps) => {
-  const { addRoleDocument = true, role = 'dialog', id, titleId = `${id}-title` } = props
+  const {
+    addRoleDocument = true,
+    role = 'dialog',
+    id,
+    titleId = `${id}-title`,
+  } = props
 
   const [instance, ref] = useA11yDialogInstance()
   const close = React.useCallback(() => instance?.hide(), [instance])
@@ -170,9 +179,9 @@ const getDialogRootNode = (dialogRoot: ReactA11yDialogProps['dialogRoot']) => {
 export const A11yDialog: React.FC<ReactA11yDialogProps> = props => {
   const {
     role = 'dialog',
+    addRoleDocument,
     id,
     titleId = `${id}-title`,
-	addRoleDocument,
     closeButtonLabel = 'Close this dialog window',
     closeButtonContent = '\u00D7',
     closeButtonPosition = 'first',
@@ -184,7 +193,12 @@ export const A11yDialog: React.FC<ReactA11yDialogProps> = props => {
   } = props
 
   const isMounted = useIsMounted()
-  const [instance, attributes] = useA11yDialog({ addRoleDocument, role, id, titleId })
+  const [instance, attributes] = useA11yDialog({
+    addRoleDocument,
+    role,
+    id,
+    titleId,
+  })
 
   React.useEffect(() => {
     if (instance) dialogRef(instance)
